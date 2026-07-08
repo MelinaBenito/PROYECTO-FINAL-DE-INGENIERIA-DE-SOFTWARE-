@@ -1,0 +1,63 @@
+============================================================
+ NEOCLINIC v4.0 - INSTRUCCIONES DE INSTALACIÓN
+============================================================
+
+REQUISITOS:  Python 3.11+   y   MySQL/MariaDB (XAMPP funciona).
+
+
+PASO 1 - CARGAR LA BASE DE DATOS
+------------------------------------------------------------
+Inicia MySQL (en XAMPP: botón "Start" de MySQL) y carga el dump
+que viene en esta misma carpeta (neoclinic_db.sql):
+
+   Opción A (una sola línea, desde esta carpeta):
+       mysql -u root < neoclinic_db.sql
+
+   Opción B (dentro del cliente mysql):
+       mysql -u root -p          (presiona Enter, sin contraseña)
+       source neoclinic_db.sql;
+
+Esto crea la base "neoclinic" con TODOS los datos.
+
+
+PASO 2 - INSTALAR DEPENDENCIAS
+------------------------------------------------------------
+   python -m venv venv
+   venv\Scripts\activate                 (Windows)
+   # source venv/bin/activate            (Linux / Mac)
+   pip install -r requirements.txt
+
+
+PASO 3 - EJECUTAR
+------------------------------------------------------------
+   python run.py
+
+   Luego abre en el navegador:  http://localhost:5000
+
+
+ACCESO AL SISTEMA
+------------------------------------------------------------
+   Administrador:  admin@neoclinic.pe   /   Admin1234!
+
+   Personal (médicos, enfermería, farmacia, laboratorio, admisión):
+      usuarios: cmamani, mflores, jcondori, rccama, vvilca, nchoque,
+                gticona, eapaza, lcalsin, wchambi, yquispe, mcruz
+      contraseña para todos:  NeoClinic2026
+
+   (El login acepta el email  usuario@neoclinic.pe  o el username.)
+
+
+NOTAS
+------------------------------------------------------------
+- La conexión a MySQL ya está lista en el archivo .env
+  (root sin contraseña). Si tu MySQL usa otra clave/usuario,
+  edita la línea DATABASE_URL del archivo .env.
+
+- Funciona 100% sin internet (Bootstrap, iconos, Chart.js y
+  fuentes están incluidos en app/static/vendor/).
+
+- Cada sección tiene su imagen de fondo (app/static/img/bg-*.jpg).
+
+- IMPORTANTE: primero carga la base (Paso 1) y DESPUÉS ejecuta
+  run.py; de lo contrario no encontrará la base "neoclinic".
+============================================================
